@@ -1,0 +1,717 @@
+<title>CRA 방문 대비 체크리스트</title>
+<style>
+  :root{
+    --bg:#F1F3EE;
+    --surface:#FFFFFF;
+    --surface-alt:#E7EAE1;
+    --border:#D6DACC;
+    --border-soft:#E2E5DA;
+    --text:#1B1F1A;
+    --text-muted:#5A6155;
+    --text-faint:#8A9086;
+    --accent:#1F6F72;
+    --accent-strong:#134D4F;
+    --accent-soft:#DEEBEA;
+    --good:#3F7D5C;
+    --good-soft:#E3EFE7;
+    --warn:#B8792B;
+    --warn-soft:#F4E9D8;
+    --critical:#A23B3B;
+    --critical-soft:#F4E1DF;
+    --shadow: 0 1px 2px rgba(20,30,25,0.04), 0 8px 24px -12px rgba(20,30,25,0.18);
+    --radius: 10px;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Songti SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", "Roboto Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12181A;
+      --surface:#1A2224;
+      --surface-alt:#21292B;
+      --border:#303B3C;
+      --border-soft:#283132;
+      --text:#E7ECE7;
+      --text-muted:#98A59D;
+      --text-faint:#6C7A72;
+      --accent:#4FB6B2;
+      --accent-strong:#86D6D0;
+      --accent-soft:#1C3736;
+      --good:#6FBE8F;
+      --good-soft:#1E3229;
+      --warn:#E0A855;
+      --warn-soft:#382D1C;
+      --critical:#E68A8A;
+      --critical-soft:#3A2323;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 12px 28px -14px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12181A; --surface:#1A2224; --surface-alt:#21292B; --border:#303B3C; --border-soft:#283132;
+    --text:#E7ECE7; --text-muted:#98A59D; --text-faint:#6C7A72;
+    --accent:#4FB6B2; --accent-strong:#86D6D0; --accent-soft:#1C3736;
+    --good:#6FBE8F; --good-soft:#1E3229; --warn:#E0A855; --warn-soft:#382D1C;
+    --critical:#E68A8A; --critical-soft:#3A2323;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 12px 28px -14px rgba(0,0,0,0.6);
+  }
+  :root[data-theme="light"]{
+    --bg:#F1F3EE; --surface:#FFFFFF; --surface-alt:#E7EAE1; --border:#D6DACC; --border-soft:#E2E5DA;
+    --text:#1B1F1A; --text-muted:#5A6155; --text-faint:#8A9086;
+    --accent:#1F6F72; --accent-strong:#134D4F; --accent-soft:#DEEBEA;
+    --good:#3F7D5C; --good-soft:#E3EFE7; --warn:#B8792B; --warn-soft:#F4E9D8;
+    --critical:#A23B3B; --critical-soft:#F4E1DF;
+    --shadow: 0 1px 2px rgba(20,30,25,0.04), 0 8px 24px -12px rgba(20,30,25,0.18);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:15.5px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--accent-soft); color:var(--accent-strong); }
+
+  a{color:var(--accent-strong);}
+
+  button{
+    font-family:inherit; font-size:inherit; cursor:pointer;
+    border:1px solid var(--border); background:var(--surface); color:var(--text);
+    border-radius:8px; padding:7px 12px; transition:border-color .15s, background .15s, color .15s;
+  }
+  button:hover{ border-color:var(--accent); color:var(--accent-strong); }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible{
+    outline:2px solid var(--accent); outline-offset:2px;
+  }
+  button.primary{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.primary:hover{ background:var(--accent-strong); border-color:var(--accent-strong); color:#fff; }
+  button.ghost-danger:hover{ border-color:var(--critical); color:var(--critical); }
+
+  input[type="text"], input[type="search"]{
+    font-family:inherit; font-size:14px; color:var(--text); background:var(--surface);
+    border:1px solid var(--border); border-radius:8px; padding:8px 10px;
+  }
+  textarea{
+    font-family:inherit; font-size:13.5px; color:var(--text); background:var(--surface-alt);
+    border:1px solid var(--border-soft); border-radius:7px; padding:7px 9px; resize:vertical; width:100%;
+    min-height:34px;
+  }
+
+  .eyebrow{
+    font-family:var(--serif); font-style:italic; letter-spacing:.02em;
+    color:var(--text-faint); font-size:12.5px;
+  }
+  .tag{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.02em;
+    color:var(--text-muted); background:var(--surface-alt); border:1px solid var(--border-soft);
+    border-radius:5px; padding:2px 6px; white-space:nowrap;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:14px 22px;
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .brand{ display:flex; align-items:baseline; gap:10px; flex:1 1 260px; min-width:0; }
+  .brand-mark{
+    font-family:var(--serif); font-style:italic; font-size:20px; color:var(--accent-strong);
+    flex:none;
+  }
+  .brand-text h1{
+    font-family:var(--serif); font-weight:700; font-size:18px; margin:0; letter-spacing:.01em;
+    text-wrap:balance;
+  }
+  .brand-text p{ margin:1px 0 0; font-size:12px; color:var(--text-muted); }
+
+  .overall-progress{ display:flex; align-items:center; gap:10px; flex:none; }
+  .ring{ position:relative; width:44px; height:44px; flex:none; }
+  .ring svg{ transform:rotate(-90deg); }
+  .ring circle{ fill:none; stroke-width:5; }
+  .ring .track{ stroke:var(--border-soft); }
+  .ring .fill{ stroke:var(--accent); stroke-linecap:round; transition:stroke-dashoffset .4s ease; }
+  .ring-label{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:10px; font-variant-numeric:tabular-nums; color:var(--text);
+  }
+  .overall-progress .pct-text{ font-size:12px; color:var(--text-muted); line-height:1.3; }
+  .overall-progress .pct-text b{ color:var(--text); font-family:var(--mono); font-variant-numeric:tabular-nums; }
+
+  .topbar-actions{ display:flex; gap:8px; flex:none; }
+  .topbar-actions button{ font-size:12.5px; padding:7px 10px; }
+
+  .subbar{
+    max-width:1180px; margin:0 auto; padding:0 22px 12px;
+    display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+  }
+  .search-wrap{ position:relative; flex:1 1 220px; }
+  .search-wrap input{ width:100%; padding-left:30px; }
+  .search-wrap svg{ position:absolute; left:9px; top:50%; transform:translateY(-50%); opacity:.5; }
+  .toggle-chip{
+    display:inline-flex; align-items:center; gap:6px; font-size:12.5px;
+    border:1px solid var(--border); border-radius:20px; padding:6px 12px 6px 10px;
+    background:var(--surface); user-select:none;
+  }
+  .toggle-chip input{ accent-color:var(--accent); }
+  .toggle-chip.active{ background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong); }
+
+  /* ---------- Shell ---------- */
+  .shell{ max-width:1180px; margin:0 auto; padding:22px; display:grid; grid-template-columns:220px 1fr; gap:26px; align-items:start; }
+  @media (max-width:860px){ .shell{ grid-template-columns:1fr; } }
+
+  .nav{ position:sticky; top:126px; display:flex; flex-direction:column; gap:2px; }
+  @media (max-width:860px){
+    .nav{ position:static; flex-direction:row; overflow-x:auto; gap:8px; padding-bottom:6px; -webkit-overflow-scrolling:touch; }
+    .nav::-webkit-scrollbar{ height:0; }
+  }
+  .nav a{
+    text-decoration:none; color:var(--text-muted); font-size:13px;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:7px 10px; border-radius:7px; border:1px solid transparent; white-space:nowrap;
+  }
+  .nav a:hover{ background:var(--surface-alt); color:var(--text); }
+  .nav a .n-count{ font-family:var(--mono); font-size:10.5px; color:var(--text-faint); }
+  .nav a.done .n-count{ color:var(--good); }
+  .nav .nav-note{ font-size:11px; color:var(--text-faint); padding:8px 10px 2px; }
+  @media (max-width:860px){ .nav .nav-note{ display:none; } }
+
+  main{ min-width:0; display:flex; flex-direction:column; gap:16px; }
+
+  /* ---------- Quick section (day-of) ---------- */
+  .quickcard{
+    background:linear-gradient(155deg, var(--accent-soft), var(--surface) 55%);
+    border:1px solid var(--accent); border-radius:14px; padding:20px 22px; box-shadow:var(--shadow);
+  }
+  .quickcard .qc-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:4px;}
+  .quickcard h2{ font-family:var(--serif); font-size:19px; margin:0; }
+  .quickcard .qc-sub{ color:var(--text-muted); font-size:12.5px; margin:2px 0 14px; }
+  .qc-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:6px 20px; }
+  @media (max-width:640px){ .qc-grid{ grid-template-columns:1fr; } }
+  .qc-item{ display:flex; align-items:flex-start; gap:9px; padding:6px 4px; border-radius:7px; }
+  .qc-item:hover{ background:rgba(255,255,255,0.35); }
+  :root[data-theme="dark"] .qc-item:hover, @media (prefers-color-scheme:dark){ .qc-item:hover{ background:rgba(255,255,255,0.04); } }
+  .qc-item input[type=checkbox]{ margin-top:3px; }
+  .qc-item label{ font-size:13.5px; cursor:pointer; }
+  .qc-item.checked label{ color:var(--text-faint); text-decoration:line-through; }
+
+  /* ---------- Section (details/summary) ---------- */
+  .section{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    box-shadow:var(--shadow); overflow:hidden; scroll-margin-top:130px;
+  }
+  .section > summary{
+    list-style:none; cursor:pointer; padding:15px 20px; display:flex; align-items:center; gap:14px;
+  }
+  .section > summary::-webkit-details-marker{ display:none; }
+  .section > summary .chev{ transition:transform .18s ease; color:var(--text-faint); flex:none; }
+  .section[open] > summary .chev{ transform:rotate(90deg); }
+  .sec-num{ font-family:var(--serif); font-style:italic; font-size:20px; color:var(--accent-strong); width:30px; flex:none; }
+  .sec-title{ flex:1; min-width:0; }
+  .sec-title h3{ margin:0; font-size:15.5px; font-weight:700; }
+  .sec-title p{ margin:2px 0 0; font-size:12px; color:var(--text-muted); }
+  .sec-progress{ display:flex; align-items:center; gap:8px; flex:none; }
+  .sec-bar{ width:64px; height:5px; border-radius:3px; background:var(--border-soft); overflow:hidden; }
+  .sec-bar > span{ display:block; height:100%; background:var(--accent); border-radius:3px; transition:width .3s ease; }
+  .sec-count{ font-family:var(--mono); font-size:11px; color:var(--text-muted); font-variant-numeric:tabular-nums; min-width:34px; text-align:right; }
+
+  .sec-body{ border-top:1px solid var(--border-soft); padding:4px 8px 12px; }
+
+  .item{
+    display:grid; grid-template-columns:26px 1fr; gap:10px; padding:11px 12px; border-radius:8px;
+  }
+  .item + .item{ border-top:1px dashed var(--border-soft); }
+  .item.checked{ opacity:.6; }
+  .item input[type=checkbox]{ margin-top:2px; width:16px; height:16px; accent-color:var(--accent); }
+  .item-main .item-title{ font-size:14px; font-weight:600; margin:0 0 3px; }
+  .item.checked .item-title{ text-decoration:line-through; color:var(--text-muted); }
+  .item-point{ font-size:12.8px; color:var(--text-muted); margin:0 0 6px; }
+  .item-meta{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .note-toggle{ font-size:11px; padding:3px 8px; border-radius:12px; }
+  .note-box{ display:none; margin-top:4px; }
+  .note-box.open{ display:block; }
+  .hidden{ display:none !important; }
+
+  /* ---------- Info panels (tips / references) ---------- */
+  .info-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:16px; }
+  @media (max-width:860px){ .info-grid{ grid-template-columns:1fr; } }
+  .info-card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px; box-shadow:var(--shadow); }
+  .info-card h3{ font-family:var(--serif); font-size:16px; margin:0 0 4px; }
+  .info-card > p.info-sub{ margin:0 0 12px; font-size:12px; color:var(--text-muted); }
+  .tip-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .tip-list li{
+    display:flex; gap:10px; align-items:flex-start; font-size:13px; padding:8px 10px;
+    background:var(--warn-soft); border-radius:8px; border:1px solid transparent;
+  }
+  .tip-list li .dot{ color:var(--warn); flex:none; font-size:15px; line-height:1.3; }
+  .ref-list{ list-style:none; margin:0; padding:0; counter-reset:ref; display:flex; flex-direction:column; gap:7px; }
+  .ref-list li{ counter-increment:ref; font-size:12.8px; color:var(--text-muted); display:flex; gap:8px; }
+  .ref-list li::before{ content:counter(ref); font-family:var(--mono); font-size:10.5px; color:var(--accent-strong); background:var(--accent-soft); border-radius:4px; width:17px; height:17px; display:flex; align-items:center; justify-content:center; flex:none; margin-top:1px; }
+  .ref-note{ margin-top:12px; font-size:12px; color:var(--text-faint); border-top:1px dashed var(--border-soft); padding-top:10px; }
+
+  footer{ max-width:1180px; margin:26px auto 60px; padding:0 22px; color:var(--text-faint); font-size:11.5px; text-align:center; }
+
+  @media print{
+    .topbar, .nav, .subbar, .topbar-actions, .note-toggle, footer{ display:none !important; }
+    body{ background:#fff; color:#000; }
+    .section{ break-inside:avoid; box-shadow:none; border-color:#999; }
+    details{ display:block !important; }
+    .sec-body{ display:block !important; }
+  }
+</style>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">§</span>
+      <div class="brand-text">
+        <h1>CRA 모니터링 방문 대비 체크리스트</h1>
+        <p>허가용 의약품 중재연구 · 의뢰사 주도 임상시험(SIT) · 연구간호사용</p>
+      </div>
+    </div>
+    <div class="overall-progress">
+      <div class="ring">
+        <svg width="44" height="44" viewBox="0 0 44 44">
+          <circle class="track" cx="22" cy="22" r="18"></circle>
+          <circle id="ringFill" class="fill" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"></circle>
+        </svg>
+        <div class="ring-label" id="ringLabel">0%</div>
+      </div>
+      <div class="pct-text">전체 진행률<br><b id="doneCount">0</b> / <span id="totalCount">0</span> 항목</div>
+    </div>
+    <div class="topbar-actions">
+      <button id="exportBtn" title="점검 결과를 텍스트 파일로 저장">내보내기</button>
+      <button id="printBtn" title="인쇄용 보기">인쇄</button>
+      <button id="resetBtn" class="ghost-danger" title="모든 체크와 메모 초기화">초기화</button>
+    </div>
+  </div>
+  <div class="subbar">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+      <input type="search" id="searchInput" placeholder="항목·근거법령 검색 (예: 온도, SAE, IRB)"/>
+    </div>
+    <label class="toggle-chip" id="uncheckedChip">
+      <input type="checkbox" id="uncheckedOnly"/> 미체크 항목만 보기
+    </label>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="nav" id="navList"></nav>
+  <main id="mainContent">
+    <section class="quickcard" id="quick-section">
+      <div class="qc-head">
+        <h2>0 · 방문 당일 준비물</h2>
+        <div class="sec-progress">
+          <div class="sec-bar"><span id="bar-day-of" style="width:0%"></span></div>
+          <span class="sec-count" id="count-day-of">0/12</span>
+        </div>
+      </div>
+      <p class="qc-sub">CRA 도착 전, 이 12가지만 훑어도 큰 지적사항은 대부분 피할 수 있습니다.</p>
+      <div class="qc-grid" id="qcGrid"></div>
+    </section>
+
+    <div id="sectionsRoot"></div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>CRA가 자주 지적하는 사항</h3>
+        <p class="info-sub">실무 경험 기반 · 방문 전 마지막으로 훑어보세요</p>
+        <ul class="tip-list" id="tipList"></ul>
+      </div>
+      <div class="info-card">
+        <h3>근거 법령 · 가이드라인</h3>
+        <p class="info-sub">방문 시 프로토콜·계약서가 법령보다 우선 적용될 수 있음에 유의</p>
+        <ul class="ref-list" id="refList"></ul>
+        <p class="ref-note">※ SAE 보고기한(24시간/15일 등)과 문서보관 연한은 프로토콜·계약서·의뢰사 SOP마다 다를 수 있습니다. 방문 전 담당 CRA에게 점검 예정 항목(Monitoring Visit Agenda)을 요청해 두시길 권장합니다.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer>본 체크리스트는 일반적인 원칙을 정리한 참고자료입니다. 실제 점검 항목은 해당 임상시험의 프로토콜·계약서·의뢰사 SOP에 따라 달라질 수 있습니다. 입력한 체크·메모는 이 브라우저에만 저장됩니다.</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var DAY_OF = [
+    "ISF 바인더(또는 전자ISF) — 최신 인덱스 순서대로 정리",
+    "최신 프로토콜 및 개정 이력표",
+    "IRB 승인서(최초/연차/개정) 전체",
+    "연구진 전원 CV·GCP교육이수증·면허증(연구간호사 본인 포함)",
+    "Delegation Log — 실제 근무자와 일치 여부 재확인",
+    "Screening/Enrollment Log",
+    "Drug Accountability Log + 온도기록지",
+    "동의서 원본철(버전 확인)",
+    "AE/SAE 및 Deviation 로그",
+    "이전 모니터링 방문 지적사항(Finding) 조치완료 근거자료",
+    "원자료 열람 가능하도록 준비(EMR 접근권한, 필요 시 담당의 협조)",
+    "미해결 쿼리 리스트 사전 확인"
+  ];
+
+  var SECTIONS = [
+    { id:"isf-pre", num:"1-1", title:"ISF — 시험 개시 전 문서", sub:"필수문서 · 시험 개시 이전에 갖춰야 하는 서류", items:[
+      ["프로토콜(최신 버전) 및 개정본 이력","버전번호·날짜, 서명 페이지 서명 여부","K-GCP 별표4 Ⅷ, ICH-GCP 8.2"],
+      ["임상시험계획서 식약처 승인서(IND)","승인번호, 승인일자 원본/사본 보관","약사법 제34조"],
+      ["IRB 승인서(최초 승인) 및 심의위원 명단","심의위원 구성요건(전문가+비전문가 등) 충족 여부","생명윤리법 제10조, K-GCP"],
+      ["동의서 서식(IRB 승인본)","버전·승인일자가 실제 사용 동의서와 일치하는지","K-GCP, 생명윤리법 제16조"],
+      ["연구자 브로슈어(IB) 최신본","개정 이력 및 배포일자","ICH-GCP 7장"],
+      ["시험책임자·공동연구자 이력서(CV)","2장(CV/자격 점검) 항목 참고","K-GCP 별표4"],
+      ["시험책임자 서명 목록(Signature/Delegation Log)","실제 업무수행자와 서명 위임 목록 일치 여부","ICH-GCP 8.3.24"],
+      ["실험실 인증서(정상수치 범위 포함) 및 자격증","유효기간 내 인증서인지","ICH-GCP 8.2.12"],
+      ["시험자-의뢰사 계약서, 예산 계약서","서명·날짜 완결 여부","약사법 시행규칙"],
+      ["보험 관련 서류(피해보상 보험증서)","유효기간 확인","K-GCP"]
+    ]},
+    { id:"isf-ongoing", num:"1-2", title:"ISF — 시험 진행 중 문서", sub:"등록·추적관찰 기간 중 계속 갱신되는 서류", items:[
+      ["IRB 지속심의(연차) 승인서","승인 유효기간 만료 전 갱신 여부","생명윤리법 시행규칙"],
+      ["프로토콜 개정 시 IRB 승인 및 통지 이력","개정본별 승인일자 매칭","K-GCP"],
+      ["동의서 개정 시 재동의 절차 기록","재동의 대상자·일자 확인","생명윤리법 제16조"],
+      ["모니터링 방문 보고서(Follow-up Letter)","이전 지적사항(Finding) 조치 완료 여부(CAPA)","ICH-GCP 5.18"],
+      ["AE/SAE 보고 및 IRB 통지 기록","보고기한(즉시/15일 등) 준수 여부","약사법, K-GCP 별표4, 식약처 보고지침"],
+      ["프로토콜 위반/이탈(Deviation/Violation) 기록 및 보고","발생 시 IRB·의뢰사 보고 여부","ICH-GCP 4.5"],
+      ["피험자 등록/선정·제외기준 확인서(Screening/Enrollment Log)","스크리닝 실패 사유 포함 여부","K-GCP"],
+      ["시험대상자 신원 확인 목록(식별코드-실명 매칭 문서)","별도 잠금 보관, 접근권한 제한","개인정보보호법"]
+    ]},
+    { id:"isf-close", num:"1-3", title:"ISF — 종료 시 문서", sub:"시험 종료 및 문서 보관 단계", items:[
+      ["최종 모니터링 방문 보고서","종료 점검(Close-out) 완료 확인","ICH-GCP"],
+      ["IRB 종료(최종) 보고서","최종보고 접수 확인","생명윤리법"],
+      ["시험용의약품 최종 정산서(반납/폐기 확인서)","4장(IP 관리) 항목 참고","K-GCP"],
+      ["문서보관 확인서(보관기간·보관장소 지정)","보관 책임자 서명","ICH-GCP 8장, 약사법 시행규칙"]
+    ]},
+    { id:"cv", num:"2", title:"연구진 이력서(CV) 및 자격", sub:"연구간호사·CRC 본인의 서류도 포함", items:[
+      ["CV 최신성","서명 및 날짜가 있는지, 통상 1~2년 이내 갱신본인지(의뢰사 SOP에 따라 상이)","ICH-GCP 8.2.10-8.2.12"],
+      ["GCP 교육이수증","유효기간(보통 2~3년) 내 최신 교육 수료증 보유 여부","K-GCP, 식약처 교육지침"],
+      ["의사면허증/전문의자격증 사본","유효기간 및 최신 사본 여부","K-GCP"],
+      ["Delegation Log(업무위임목록)와의 정합성","CV에 없는 인력이 위임목록에 있는지, 위임 업무 범위와 자격 일치 여부","ICH-GCP 8.3.24"],
+      ["이해상충(COI) 신고서","최신 재무적 이해관계 신고 여부","K-GCP, 기관 자체 규정"],
+      ["IATA(검체 운송) 등 특수 교육 수료증(해당 시)","검체를 다루는 연구간호사의 경우 별도 요구되기도 함","의뢰사 SOP"]
+    ]},
+    { id:"sdv", num:"3", title:"연구결과(자료) 확인 — SDV / CRF", sub:"원자료와 CRF의 일치성 점검", items:[
+      ["CRF와 원자료(EMR/의무기록) 일치성","방문일자, 검사수치, 병용약물, 이상반응 등 핵심 항목","ICH-GCP 5.18.4, 6.10"],
+      ["원자료의 정정 이력(Audit Trail)","수정 시 원기록 유지+수정사유+서명+날짜(ALCOC-EA 원칙)","K-GCP, ICH-GCP 5.18.4(4)"],
+      ["쿼리(Query) 응답 및 종결 여부","미해결 쿼리 목록 존재 여부","의뢰사 EDC 시스템 SOP"],
+      ["검사실 수치 중 임상적 유의성 판단(CS/NCS) 기록","연구자 서명 여부","K-GCP"],
+      ["이상반응 인과성 평가 기록","연구자의 인과성 판단·서명 여부","약사법, K-GCP"],
+      ["피험자 동의서 원본과 스크리닝/방문일자 정합성","동의 취득일이 최초 시험 관련 절차보다 선행하는지","생명윤리법 제16조"]
+    ]},
+    { id:"ip", num:"4", title:"시험용의약품(IP) 관리", sub:"보관·불출·반납의 수량·온도 정합성", items:[
+      ["온도관리(Temperature Log)","보관온도 범위 이탈 여부 및 이탈 시 조치(Excursion) 기록","K-GCP, 의뢰사 IP 관리 매뉴얼"],
+      ["IP 입고/불출/반납 기록(Drug Accountability Log)","수량 일치 여부(입고-사용-잔량-반납 합산)","ICH-GCP 4.6"],
+      ["피험자별 투약일지","CRF와의 정합성","K-GCP"],
+      ["유효기간(Expiry) 관리","유효기한 경과 제품 사용 여부","K-GCP"],
+      ["접근권한 제한(잠금 보관)","지정된 자만 접근 가능한지","K-GCP 4.6"]
+    ]},
+    { id:"consent", num:"5", title:"동의서(Informed Consent)", sub:"버전·서명 순서·재동의 절차", items:[
+      ["IRB 승인 버전과 실제 사용 동의서 버전 일치","서명 시점에 유효했던 버전인지","생명윤리법 제16조, K-GCP"],
+      ["동의서 서명·날짜","피험자 본인 서명, 연구자 서명, 서명 순서(설명 후 서명)가 시간적으로 맞는지","K-GCP"],
+      ["미성년자/취약피험자의 경우 법정대리인 동의","대리인 관계 확인 서류","생명윤리법"],
+      ["재동의(개정판) 절차","개정 사유 발생 시 재동의 취득 및 기록","K-GCP"],
+      ["동의서 사본 피험자 제공 여부 기록","제공 확인 서명/체크","K-GCP"]
+    ]},
+    { id:"ae", num:"6", title:"안전성 보고(AE / SAE)", sub:"보고기한 준수와 추적관찰", items:[
+      ["SAE 발생 시 의뢰사 보고기한 준수","통상 인지 후 24시간 이내 의뢰사 통보(계약서·프로토콜 명시 기한 확인)","약사법, K-GCP, 프로토콜 별도 규정"],
+      ["IRB 보고 기한 준수","중대하고 예상치 못한 이상반응은 지체 없이(보통 15일 이내) 보고","생명윤리법 시행규칙, K-GCP"],
+      ["추적관찰(Follow-up) 기록","이상반응 해소/후유증 여부까지 추적","K-GCP"],
+      ["이상반응 관련 병용치료·투약 기록","원자료와 CRF 일치","ICH-GCP"]
+    ]},
+    { id:"deviation", num:"7", title:"프로토콜 준수 및 이탈(Deviation) 관리", sub:"발생·평가·시정조치(CAPA)의 문서화", items:[
+      ["Deviation/Violation 로그 존재 여부","발생일, 사유, 영향평가, 시정조치(CAPA) 기재","ICH-GCP 4.5, 5.20"],
+      ["반복적 이탈 발생 여부","동일 유형 반복 시 근본원인분석(RCA) 수행 여부","의뢰사 SOP"],
+      ["이탈에 대한 IRB/의뢰사 보고 여부","중대한 이탈의 경우 보고의무 이행 확인","K-GCP"]
+    ]}
+  ];
+
+  var TIPS = [
+    "ISF 문서의 버전 불일치 — 승인된 버전과 실제 사용 버전이 다름",
+    "Delegation Log에 없는 사람이 CRF에 서명한 경우",
+    "CV 갱신 누락(특히 연구간호사/CRC 본인)",
+    "원자료 정정 시 두 줄 긋기+서명+날짜 원칙 미준수, 수정액(화이트) 사용",
+    "이전 방문 지적사항에 대한 CAPA(시정조치) 문서화 누락",
+    "IP 온도 이탈 발생 시 즉시 보고·조치 기록 누락",
+    "동의서 서명일자가 실제 검사/시술일자보다 늦은 경우"
+  ];
+
+  var REFS = [
+    "「약사법」 제34조 (임상시험의 계획승인 등)",
+    "「약사법 시행규칙」",
+    "「의약품 등의 안전에 관한 규칙」 제30조 및 별표4 \"의약품 임상시험 관리기준\"(K-GCP)",
+    "「생명윤리 및 안전에 관한 법률」 및 시행규칙 (IRB 구성·심의·동의 관련)",
+    "「개인정보 보호법」 (건강정보 등 민감정보 처리)",
+    "ICH 통합가이드라인 E6(R2) Good Clinical Practice",
+    "식품의약품안전처 「임상시험 실시기관 표준업무지침」, 「임상시험 실시 중 안전성 정보 보고에 관한 규정」 등",
+    "의뢰사(스폰서) 자체 SOP — 방문 시 프로토콜·계약서 기준이 법령보다 우선 적용될 수 있음"
+  ];
+
+  var STORE_KEY = "cra_monitoring_checklist_v1";
+  var state = {};
+  try{ state = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ state = {}; }
+
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+  function getItemState(id){
+    return state[id] || { checked:false, note:"" };
+  }
+  function setChecked(id, val){
+    var s = getItemState(id); s.checked = val; state[id] = s; save();
+  }
+  function setNote(id, val){
+    var s = getItemState(id); s.note = val; state[id] = s; save();
+  }
+
+  var ALL_IDS = [];
+  DAY_OF.forEach(function(_, i){ ALL_IDS.push("day-of-" + i); });
+  SECTIONS.forEach(function(sec){
+    sec.items.forEach(function(_, i){ ALL_IDS.push(sec.id + "-" + i); });
+  });
+
+  var qcGrid = document.getElementById("qcGrid");
+  DAY_OF.forEach(function(text, i){
+    var id = "day-of-" + i;
+    var st = getItemState(id);
+    var div = document.createElement("div");
+    div.className = "qc-item" + (st.checked ? " checked" : "");
+    div.innerHTML =
+      '<input type="checkbox" id="' + id + '"' + (st.checked ? " checked" : "") + '/>' +
+      '<label for="' + id + '">' + text + "</label>";
+    qcGrid.appendChild(div);
+    div.querySelector("input").addEventListener("change", function(e){
+      setChecked(id, e.target.checked);
+      div.classList.toggle("checked", e.target.checked);
+      updateProgress();
+    });
+  });
+
+  var sectionsRoot = document.getElementById("sectionsRoot");
+  var navList = document.getElementById("navList");
+
+  var navNote = document.createElement("div");
+  navNote.className = "nav-note";
+  navNote.textContent = "섹션 바로가기";
+  navList.appendChild(navNote);
+
+  var navDay = document.createElement("a");
+  navDay.href = "#quick-section";
+  navDay.innerHTML = '<span>0 · 당일 준비물</span><span class="n-count" id="nav-count-day-of">0/12</span>';
+  navList.appendChild(navDay);
+
+  SECTIONS.forEach(function(sec){
+    var detailsEl = document.createElement("details");
+    detailsEl.className = "section";
+    detailsEl.id = sec.id;
+
+    var summary = document.createElement("summary");
+    summary.innerHTML =
+      '<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"></path></svg>' +
+      '<span class="sec-num">' + sec.num + "</span>" +
+      '<span class="sec-title"><h3>' + sec.title + '</h3><p>' + sec.sub + '</p></span>' +
+      '<span class="sec-progress"><span class="sec-bar"><span id="bar-' + sec.id + '" style="width:0%"></span></span>' +
+      '<span class="sec-count" id="count-' + sec.id + '">0/' + sec.items.length + '</span></span>';
+    detailsEl.appendChild(summary);
+
+    var body = document.createElement("div");
+    body.className = "sec-body";
+
+    sec.items.forEach(function(item, i){
+      var id = sec.id + "-" + i;
+      var st = getItemState(id);
+      var title = item[0], point = item[1], basis = item[2];
+
+      var row = document.createElement("div");
+      row.className = "item" + (st.checked ? " checked" : "");
+      row.setAttribute("data-search", (title + " " + point + " " + basis).toLowerCase());
+      row.setAttribute("data-id", id);
+
+      row.innerHTML =
+        '<input type="checkbox" id="' + id + '"' + (st.checked ? " checked" : "") + '/>' +
+        '<div class="item-main">' +
+          '<p class="item-title">' + title + '</p>' +
+          '<p class="item-point">' + point + '</p>' +
+          '<div class="item-meta"><span class="tag">' + basis + '</span>' +
+          '<button type="button" class="note-toggle">메모' + (st.note ? " ●" : "") + '</button></div>' +
+          '<div class="note-box' + (st.note ? " open" : "") + '"><textarea placeholder="현장 메모 (예: 담당자, 조치 예정일 등)">' + (st.note || "") + '</textarea></div>' +
+        '</div>';
+      body.appendChild(row);
+
+      var cb = row.querySelector('input[type="checkbox"]');
+      cb.addEventListener("change", function(e){
+        setChecked(id, e.target.checked);
+        row.classList.toggle("checked", e.target.checked);
+        updateProgress();
+      });
+      var noteToggle = row.querySelector(".note-toggle");
+      var noteBox = row.querySelector(".note-box");
+      noteToggle.addEventListener("click", function(){
+        noteBox.classList.toggle("open");
+      });
+      var ta = row.querySelector("textarea");
+      ta.addEventListener("input", function(e){
+        setNote(id, e.target.value);
+        noteToggle.textContent = "메모" + (e.target.value ? " ●" : "");
+      });
+    });
+
+    detailsEl.appendChild(body);
+    sectionsRoot.appendChild(detailsEl);
+
+    var navA = document.createElement("a");
+    navA.href = "#" + sec.id;
+    navA.innerHTML = '<span>' + sec.num + " · " + sec.title.split(" — ")[0] + '</span><span class="n-count" id="nav-count-' + sec.id + '">0/' + sec.items.length + '</span>';
+    navA.addEventListener("click", function(){ detailsEl.open = true; });
+    navList.appendChild(navA);
+  });
+
+  var tipList = document.getElementById("tipList");
+  TIPS.forEach(function(t){
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="dot">▸</span><span>' + t + '</span>';
+    tipList.appendChild(li);
+  });
+  var refList = document.getElementById("refList");
+  REFS.forEach(function(r){
+    var li = document.createElement("li");
+    li.innerHTML = '<span>' + r + '</span>';
+    refList.appendChild(li);
+  });
+
+  var RING_CIRC = 113.1;
+  function updateProgress(){
+    var totalDone = 0;
+    var totalAll = ALL_IDS.length;
+
+    var dayDone = 0;
+    DAY_OF.forEach(function(_, i){ if(getItemState("day-of-" + i).checked) dayDone++; });
+    totalDone += dayDone;
+    setBar("day-of", dayDone, DAY_OF.length);
+
+    SECTIONS.forEach(function(sec){
+      var done = 0;
+      sec.items.forEach(function(_, i){ if(getItemState(sec.id + "-" + i).checked) done++; });
+      totalDone += done;
+      setBar(sec.id, done, sec.items.length);
+    });
+
+    document.getElementById("doneCount").textContent = totalDone;
+    document.getElementById("totalCount").textContent = totalAll;
+    var pct = totalAll ? Math.round((totalDone / totalAll) * 100) : 0;
+    document.getElementById("ringLabel").textContent = pct + "%";
+    var offset = RING_CIRC - (RING_CIRC * pct / 100);
+    document.getElementById("ringFill").style.strokeDashoffset = offset;
+  }
+
+  function setBar(id, done, total){
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    var bar = document.getElementById("bar-" + id);
+    var count = document.getElementById("count-" + id);
+    var navCount = document.getElementById("nav-count-" + id);
+    if(bar) bar.style.width = pct + "%";
+    if(count) count.textContent = done + "/" + total;
+    if(navCount){
+      navCount.textContent = done + "/" + total;
+      navCount.parentElement.classList.toggle("done", done === total && total > 0);
+    }
+  }
+
+  updateProgress();
+
+  // Search
+  var searchInput = document.getElementById("searchInput");
+  var unchecked = document.getElementById("uncheckedOnly");
+  var unchkChip = document.getElementById("uncheckedChip");
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var onlyUnchecked = unchecked.checked;
+    unchkChip.classList.toggle("active", onlyUnchecked);
+
+    // quick section
+    var qcAnyVisible = false;
+    document.querySelectorAll(".qc-item").forEach(function(div){
+      var label = div.querySelector("label").textContent.toLowerCase();
+      var cb = div.querySelector("input");
+      var matchesQ = !q || label.indexOf(q) !== -1;
+      var matchesU = !onlyUnchecked || !cb.checked;
+      var show = matchesQ && matchesU;
+      div.classList.toggle("hidden", !show);
+      if(show) qcAnyVisible = true;
+    });
+    document.getElementById("quick-section").classList.toggle("hidden", !qcAnyVisible);
+
+    SECTIONS.forEach(function(sec){
+      var detailsEl = document.getElementById(sec.id);
+      var body = detailsEl.querySelector(".sec-body");
+      var anyVisible = false;
+      body.querySelectorAll(".item").forEach(function(row){
+        var text = row.getAttribute("data-search");
+        var cb = row.querySelector('input[type="checkbox"]');
+        var matchesQ = !q || text.indexOf(q) !== -1;
+        var matchesU = !onlyUnchecked || !cb.checked;
+        var show = matchesQ && matchesU;
+        row.classList.toggle("hidden", !show);
+        if(show) anyVisible = true;
+      });
+      detailsEl.classList.toggle("hidden", !anyVisible);
+      if((q || onlyUnchecked) && anyVisible) detailsEl.open = true;
+    });
+  }
+  searchInput.addEventListener("input", applyFilter);
+  unchecked.addEventListener("change", applyFilter);
+
+  // Reset
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    if(!confirm("모든 체크 표시와 메모를 초기화할까요? 이 작업은 되돌릴 수 없습니다.")) return;
+    state = {};
+    save();
+    location.reload();
+  });
+
+  // Print
+  document.getElementById("printBtn").addEventListener("click", function(){
+    document.querySelectorAll("details.section").forEach(function(d){ d.open = true; });
+    window.print();
+  });
+
+  // Export
+  document.getElementById("exportBtn").addEventListener("click", function(){
+    var lines = [];
+    lines.push("CRA 모니터링 방문 대비 체크리스트 — 점검 결과");
+    lines.push("생성일: " + new Date().toLocaleString("ko-KR"));
+    lines.push("");
+    var doneDay = DAY_OF.filter(function(_, i){ return getItemState("day-of-" + i).checked; }).length;
+    lines.push("0. 방문 당일 준비물 (" + doneDay + "/" + DAY_OF.length + ")");
+    DAY_OF.forEach(function(t, i){
+      var st = getItemState("day-of-" + i);
+      lines.push("  [" + (st.checked ? "x" : " ") + "] " + t + (st.note ? "  — 메모: " + st.note : ""));
+    });
+    lines.push("");
+    SECTIONS.forEach(function(sec){
+      var done = sec.items.filter(function(_, i){ return getItemState(sec.id + "-" + i).checked; }).length;
+      lines.push(sec.num + ". " + sec.title + " (" + done + "/" + sec.items.length + ")");
+      sec.items.forEach(function(item, i){
+        var id = sec.id + "-" + i;
+        var st = getItemState(id);
+        lines.push("  [" + (st.checked ? "x" : " ") + "] " + item[0] + "  [근거: " + item[2] + "]" + (st.note ? "  — 메모: " + st.note : ""));
+      });
+      lines.push("");
+    });
+    var blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "CRA_모니터링_체크리스트_" + new Date().toISOString().slice(0,10) + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+})();
+</script>
