@@ -1,3 +1,7 @@
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#05070C" media="(prefers-color-scheme: dark)"/>
 <title>CRA 방문 대비 체크리스트</title>
 <style>
   :root{
@@ -63,8 +67,9 @@
     --shadow: 0 1px 2px rgba(10,16,32,0.05), 0 10px 26px -14px rgba(10,16,32,0.20);
   }
 
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  html,body{margin:0;padding:0; max-width:100%; overflow-x:hidden;}
   body{
     background:var(--bg);
     color:var(--text);
@@ -92,13 +97,13 @@
   button.ghost-danger:hover{ border-color:var(--critical); color:var(--critical); }
 
   input[type="text"], input[type="search"]{
-    font-family:inherit; font-size:14px; color:var(--text); background:var(--surface);
-    border:1px solid var(--border); border-radius:8px; padding:8px 10px;
+    font-family:inherit; font-size:16px; color:var(--text); background:var(--surface);
+    border:1px solid var(--border); border-radius:8px; padding:9px 10px;
   }
   textarea{
-    font-family:inherit; font-size:13.5px; color:var(--text); background:var(--surface-alt);
-    border:1px solid var(--border-soft); border-radius:7px; padding:7px 9px; resize:vertical; width:100%;
-    min-height:34px;
+    font-family:inherit; font-size:16px; color:var(--text); background:var(--surface-alt);
+    border:1px solid var(--border-soft); border-radius:7px; padding:8px 9px; resize:vertical; width:100%;
+    min-height:38px;
   }
 
   .eyebrow{
@@ -198,8 +203,8 @@
   @media (max-width:640px){ .qc-grid{ grid-template-columns:1fr; } }
   .qc-item{ display:flex; align-items:flex-start; gap:9px; padding:6px 4px; border-radius:7px; }
   .qc-item:hover{ background:color-mix(in srgb, var(--accent) 7%, transparent); }
-  .qc-item input[type=checkbox]{ margin-top:3px; }
-  .qc-item label{ font-size:13.5px; cursor:pointer; }
+  .qc-item input[type=checkbox]{ margin-top:3px; width:18px; height:18px; accent-color:var(--accent); flex:none; cursor:pointer; }
+  .qc-item label{ font-size:13.5px; cursor:pointer; padding-top:1px; }
   .qc-item.checked label{ color:var(--text-faint); text-decoration:line-through; }
 
   /* ---------- Section (details/summary) ---------- */
@@ -225,16 +230,16 @@
   .sec-body{ border-top:1px solid var(--border-soft); padding:4px 8px 12px; }
 
   .item{
-    display:grid; grid-template-columns:26px 1fr; gap:10px; padding:11px 12px; border-radius:8px;
+    display:grid; grid-template-columns:30px 1fr; gap:10px; padding:12px; border-radius:8px;
   }
   .item + .item{ border-top:1px dashed var(--border-soft); }
   .item.checked{ opacity:.6; }
-  .item input[type=checkbox]{ margin-top:2px; width:16px; height:16px; accent-color:var(--accent); }
-  .item-main .item-title{ font-size:14px; font-weight:600; margin:0 0 3px; }
+  .item input[type=checkbox]{ margin-top:2px; width:18px; height:18px; accent-color:var(--accent); cursor:pointer; }
+  .item-main .item-title{ display:block; font-size:14px; font-weight:600; margin:0 0 3px; cursor:pointer; }
   .item.checked .item-title{ text-decoration:line-through; color:var(--text-muted); }
   .item-point{ font-size:12.8px; color:var(--text-muted); margin:0 0 6px; }
   .item-meta{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
-  .note-toggle{ font-size:11px; padding:3px 8px; border-radius:12px; }
+  .note-toggle{ font-size:11px; padding:5px 10px; border-radius:12px; min-height:28px; }
   .note-box{ display:none; margin-top:4px; }
   .note-box.open{ display:block; }
   .hidden{ display:none !important; }
@@ -257,6 +262,33 @@
   .ref-note{ margin-top:12px; font-size:12px; color:var(--text-faint); border-top:1px dashed var(--border-soft); padding-top:10px; }
 
   footer{ max-width:1180px; margin:26px auto 60px; padding:0 22px; color:var(--text-faint); font-size:11.5px; text-align:center; }
+
+  /* ---------- Mobile tightening ---------- */
+  @media (max-width:600px){
+    .topbar-inner{ padding:11px 14px; gap:10px 14px; }
+    .subbar{ padding:0 14px 10px; }
+    .shell{ padding:14px; gap:16px; }
+    .brand-text h1{ font-size:15.5px; }
+    .brand-text p{ display:none; }
+    .ring{ width:36px; height:36px; }
+    .ring svg{ width:36px; height:36px; }
+    .overall-progress .pct-text{ font-size:11px; }
+    .topbar-actions{ gap:6px; }
+    .topbar-actions button{ padding:6px 8px; font-size:11.5px; }
+    .quickcard{ padding:16px; }
+    .quickcard h2{ font-size:17px; }
+    .section > summary{ padding:13px 14px; gap:10px; }
+    .sec-num{ font-size:17px; width:22px; }
+    .sec-title h3{ font-size:14.5px; }
+    .sec-title p{ display:none; }
+    .sec-bar{ display:none; }
+    .item{ padding:11px 10px; }
+    .info-card{ padding:15px 16px; }
+    .nav a{ padding:8px 12px; }
+  }
+  @media (max-width:400px){
+    .overall-progress .pct-text{ display:none; }
+  }
 
   @media print{
     .topbar, .nav, .subbar, .topbar-actions, .note-toggle, footer{ display:none !important; }
@@ -533,7 +565,7 @@
       row.innerHTML =
         '<input type="checkbox" id="' + id + '"' + (st.checked ? " checked" : "") + '/>' +
         '<div class="item-main">' +
-          '<p class="item-title">' + title + '</p>' +
+          '<label class="item-title" for="' + id + '">' + title + '</label>' +
           '<p class="item-point">' + point + '</p>' +
           '<div class="item-meta"><span class="tag">' + basis + '</span>' +
           '<button type="button" class="note-toggle">메모' + (st.note ? " ●" : "") + '</button></div>' +
